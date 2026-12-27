@@ -27,6 +27,7 @@ export const dmHref =
   site.messengerUrl || `mailto:${site.email}?subject=${encodeURIComponent("Hello AutoJukti")}`;
 
 export const nav = [
+  ["Home", "/"],
   ["Services", "/services"],
   ["Work", "/work"],
   ["Blog", "/blog"],

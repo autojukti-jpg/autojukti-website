@@ -10,7 +10,7 @@ type Msg = { role: "user" | "assistant"; content: string };
 const GREETING: Msg = {
   role: "assistant",
   content:
-    "Assalamu alaikum! Ami AutoJukti assistant. Service, dam ba automation nia ja janar ache, jiggesh korun. / Ask me anything about our services.",
+    "আসসালামু আলাইকুম! আমি AutoJukti assistant। Service, দাম বা automation নিয়ে যা জানার আছে, জিজ্ঞেস করুন।\n\nHello! Ask me anything about our services.",
 };
 
 
@@ -90,7 +90,7 @@ export default function ChatBot() {
         {
           role: "assistant",
           content:
-            "Dukkhito, ekhon ami reply dite parchi na. Messenger-e message din, team reply dibe: " +
+            "দুঃখিত, এখন আমি উত্তর দিতে পারছি না। Messenger-এ মেসেজ দিন, team উত্তর দিবে: " +
             MESSENGER,
         },
       ]);
@@ -145,7 +145,7 @@ export default function ChatBot() {
             {busy && (
               <div className="flex justify-start">
                 <div className="rounded-2xl rounded-bl-md bg-white/10 px-3.5 py-2.5 text-sm text-white/70">
-                  Likha hocche…
+                  লিখছে…
                 </div>
               </div>
             )}
@@ -158,7 +158,7 @@ export default function ChatBot() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") send();
               }}
-              placeholder="Message likhun…"
+              placeholder="মেসেজ লিখুন…"
               className="min-w-0 flex-1 rounded-full bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-[#32D9E8]"
             />
             <button
@@ -166,7 +166,7 @@ export default function ChatBot() {
               disabled={busy}
               className="shrink-0 rounded-full bg-[#FF9B42] px-4 py-2.5 text-sm font-semibold text-[#1d0b00] transition hover:brightness-110 disabled:opacity-50"
             >
-              Send
+              পাঠান
             </button>
           </div>
         </div>

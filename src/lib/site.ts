@@ -5,7 +5,7 @@ export const site = {
   tagline: "AutoJukti — Smart Automation for Smart Business!",
   email: "autojukti@gmail.com",
   // নিচের দুইটা দিলে "DM Us Now" সরাসরি Messenger-এ যাবে এবং WhatsApp button দেখাবে।
-  messengerUrl: "", // e.g. "https://m.me/yourpage"
+  messengerUrl: "https://m.me/atuojukt",
   whatsappNumber: "", // e.g. "8801XXXXXXXXX" (country code সহ, + ছাড়া)
   studentTools: "https://student.autojukti.com",
   about:
@@ -16,9 +16,9 @@ export const site = {
 
 // url খালি থাকলে নামটা দেখাবে কিন্তু click হবে না।
 export const socials = [
-  { name: "Facebook", short: "f", url: "" },
-  { name: "LinkedIn", short: "in", url: "" },
-  { name: "Instagram", short: "ig", url: "" },
+  { name: "Facebook", short: "f", url: "https://www.facebook.com/atuojukt" },
+  { name: "LinkedIn", short: "in", url: "https://www.linkedin.com/company/auto-jukti/" },
+  { name: "Instagram", short: "ig", url: "https://www.instagram.com/autojukti/" },
   { name: "YouTube", short: "yt", url: "https://www.youtube.com/@AutoJukti" },
   { name: "X", short: "x", url: "https://x.com/Autojukti" },
 ];
@@ -140,7 +140,7 @@ export const team = [
   ["Md Jahidul Islam", "Co-founder & CFO", "JI"],
 ] as const;
 // আসল photo দিতে: public/team/<initials>.jpg রাখো এবং নিচে initials যোগ করো, যেমন ["SE","AH"]
-export const teamPhotos: string[] = [];
+export const teamPhotos: string[] = ["SE", "AH", "PR", "MA", "JI"];
 
 export const steps: [string, string][] = [
   ["Talk to us", "Tell us about your business and where messages get stuck."],

@@ -43,7 +43,7 @@ export default function Home() {
             </div>
             <p className="mt-4 text-sm text-white/55">Free consultation · No obligation · Custom quote for your business</p>
           </div>
-          <div className="rv lg:mt-24"><WorkflowFlow /></div>
+          <div aria-hidden="true" className="hidden lg:block" />
         </div>
       </section>
 
@@ -76,6 +76,19 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* workflow animation, below the hero */}
+      <section className="bg-ink py-24">
+        <div className="wrap grid items-center gap-10 md:grid-cols-2">
+          <div className="rv">
+            <Pill>How automation works</Pill>
+            <h2 className="h2 mt-4">From first message to <em>business result</em></h2>
+            <p className="mt-4 max-w-md text-lg text-white/70">Every enquiry is captured, answered by AI, saved to your lead list and followed up automatically — so no customer waits and no lead is lost.</p>
+            <div className="mt-6"><Link href="/pricing" className="btn btn-cta">Book a Free Consultation <Arrow /></Link></div>
+          </div>
+          <div className="rv mx-auto w-full max-w-md"><WorkflowFlow /></div>
         </div>
       </section>
 

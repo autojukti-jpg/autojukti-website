@@ -41,7 +41,7 @@ export function Navbar() {
           ))}
         </nav>
         <div className="flex items-center gap-1.5">
-          <a href={dmHref} className="btn btn-cta btn-sm">DM Us Now</a>
+          <Link href="/pricing" className="btn btn-cta btn-sm">Book a Free Consultation</Link>
           <button type="button" className="grid h-11 w-11 place-items-center rounded-xl border border-white/15 lg:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label="Menu" onClick={() => setOpen(!open)}>
             <span className={`burger ${open ? "open" : ""}`} />
           </button>
@@ -49,7 +49,7 @@ export function Navbar() {
       </div>
       {open && (
         <nav id="mobile-menu" aria-label="Mobile" className="mx-4 mt-3 mb-2 grid rounded-2xl border border-white/10 bg-ink p-2 lg:hidden">
-          {[...nav, ["Pricing", "/pricing"], ["FAQ", "/faq"]].map(([n, h]) => (
+          {[...nav, ["FAQ", "/faq"]].map(([n, h]) => (
             <Link key={h} href={h} onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-xl px-4 hover:bg-white/10">{n}</Link>
           ))}
         </nav>
@@ -79,14 +79,14 @@ export function Rail() {
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#030110] pt-24 pb-10">
+    <footer className="relative overflow-hidden bg-[#070D18] pt-24 pb-10">
       <div className="horizon" aria-hidden="true" />
       <div className="wrap relative grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.3fr_1fr]">
         <div>
           <img src={`${BP}/brand/logo-white.png`} alt="AutoJukti logo" width={622} height={746} loading="lazy" className="h-36 w-auto" />
           <p className="mt-4 max-w-xs text-white/70">{site.tagline}</p>
         </div>
-        <FootCol title="Pages" links={[["Home", "/"], ...nav, ["Pricing", "/pricing"], ["FAQ", "/faq"]]} />
+        <FootCol title="Pages" links={[["Home", "/"], ...nav, ["FAQ", "/faq"]]} />
         <FootCol title="Services" links={services.map((s) => [s.name, `/services/${s.slug}`])} />
         <div>
           <h2 className="font-serif text-xl italic">Follow us</h2>

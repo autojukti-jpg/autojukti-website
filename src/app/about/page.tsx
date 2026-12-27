@@ -5,7 +5,7 @@ import { site, team, teamPhotos } from "@/lib/site";
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-export const metadata = meta("About Us and Team — AutoJukti", "Meet the five co-founders of AutoJukti, an AI automation agency from Bangladesh, and read what we value.", "/about");
+export const metadata = meta("About Us and Team — AutoJukti", "Meet the five co-founders of AutoJukti, an AI automation agency serving businesses in Bangladesh and worldwide.", "/about");
 
 export default function About() {
   return (
@@ -22,6 +22,8 @@ export default function About() {
             <h2 className="h2">Our <em>mission</em></h2>
             <p className="mt-4 text-2xl font-semibold text-violet">Smart Automation for Smart Business.</p>
             <p className="mt-4 text-lg">Make useful automation simple enough for any business owner to understand and use.</p>
+            <h2 className="h2 mt-10">Our <em>vision</em></h2>
+            <p className="mt-4 text-lg">A world where small businesses compete with big companies — because their messages, leads and follow-ups run automatically, day and night, in Bangladesh and worldwide.</p>
           </div>
         </div>
       </section>
@@ -40,13 +42,14 @@ export default function About() {
         <div className="wrap">
           <h2 className="h2 text-center">Meet the <em>team</em></h2>
           <ul className="mt-10 flex flex-wrap justify-center gap-5">
-            {team.map(([name, role, ini], i) => (
+            {team.map(([name, role, ini, duty], i) => (
               <li key={name} className="post rv w-full p-7 text-center sm:w-72" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
                 {teamPhotos.includes(ini)
                   ? <img src={`${BP}/team/${ini}.jpg`} alt={name} loading="lazy" className="mx-auto h-28 w-28 rounded-full object-cover" />
                   : <div className="mx-auto grid h-28 w-28 place-items-center rounded-full bg-gradient-to-br from-violet to-blue font-serif text-4xl italic text-white" role="img" aria-label={`Initials of ${name}`}>{ini}</div>}
                 <h3 className="mt-4 text-lg font-semibold">{name}</h3>
-                <p className="text-sm text-violet">{role}</p>
+                <p className="text-sm font-semibold text-violet">{role}</p>
+                <p className="mt-2 text-sm">{duty}</p>
               </li>
             ))}
           </ul>

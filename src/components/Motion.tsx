@@ -85,7 +85,7 @@ export function ChatDemo({ compact = false }: { compact?: boolean }) {
   return (
     <div ref={ref} className={`glass relative w-full p-4 text-left ${compact ? "max-w-sm" : "max-w-md"}`} role="img" aria-label="Demonstration: a comment triggers a Messenger reply, details are collected and a lead is saved">
       <div className="mb-3 flex items-center justify-between gap-2 border-b border-white/10 pb-3 text-xs text-white/60">
-        <span className="flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_10px_2px_#32D9E8]" />Messenger automation</span>
+        <span className="flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_10px_2px_#22D3EE]" />Messenger automation</span>
         <span className="rounded-full border border-white/15 px-2 py-0.5">Demo animation</span>
       </div>
       {/* every bubble keeps its space so the page never jumps */}

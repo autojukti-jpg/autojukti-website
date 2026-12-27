@@ -7,7 +7,7 @@ export const site = {
   // নিচের দুইটা দিলে "DM Us Now" সরাসরি Messenger-এ যাবে এবং WhatsApp button দেখাবে।
   messengerUrl: "https://m.me/atuojukt",
   whatsappNumber: "", // e.g. "8801XXXXXXXXX" (country code সহ, + ছাড়া)
-  studentTools: "https://student.autojukti.com",
+  studentTools: "https://frugal-lightcoral-mouse-30.hostingersite.com/",
   about:
     "AutoJukti is an AI automation agency. We build automation systems that answer customers, capture leads, and follow up automatically — so a business keeps working even while the owner sleeps.",
   pricing:
@@ -31,6 +31,7 @@ export const nav = [
   ["Work", "/work"],
   ["Blog", "/blog"],
   ["About", "/about"],
+  ["Get a Quote", "/pricing"],
   ["Contact", "/contact"],
 ] as const;
 
@@ -41,6 +42,8 @@ export type Service = {
   short: string;
   icon: "lead" | "facebook" | "messenger" | "web" | "email";
   headline: [string, string];
+  problem: string;
+  benefits: string[];
   what: string[];
   who: string[];
   included: string[];
@@ -56,6 +59,8 @@ export const services: Service[] = [
     short: "Capture leads from ads, comments and forms, save them automatically, and follow up instantly so no lead is lost.",
     icon: "lead",
     headline: ["No lead", "left behind."],
+    problem: "Enquiries arrive in ads, comments and forms — then get lost before anyone replies.",
+    benefits: ["No lead left unanswered", "One organised lead list", "Faster first replies"],
     what: [
       "People show interest in many places: an ad, a comment, a form. If nobody writes down their details and replies quickly, that interest fades.",
       "Lead Gen Automation collects those details into one list, sends the first reply immediately and tells your team who needs a personal follow-up.",
@@ -72,6 +77,8 @@ export const services: Service[] = [
     short: "Auto-reply to comments and messages, keyword-to-DM flows, and lead capture from Facebook Pages.",
     icon: "facebook",
     headline: ["Every comment,", "answered."],
+    problem: "Interested customers comment “price?” and wait hours for an answer.",
+    benefits: ["Comments answered instantly", "Keyword comments become DMs", "Leads captured from your Page"],
     what: [
       "When someone comments “price?” under your post, they are interested right now.",
       "Facebook Automation replies to comments and messages, and can send a direct message when a person uses a keyword you choose, then collect their details.",
@@ -88,6 +95,8 @@ export const services: Service[] = [
     short: "24/7 Messenger replies, FAQs, order taking, and human handover when needed.",
     icon: "messenger",
     headline: ["Your inbox,", "awake 24/7."],
+    problem: "Your team answers the same inbox questions all day, and nights go unanswered.",
+    benefits: ["24/7 instant replies", "Orders collected step by step", "Humans handle only special cases"],
     what: [
       "Most customers ask the same things: price, delivery, location, timing, how to order.",
       "Messenger Automation answers these at any hour, takes order details step by step and passes the chat to a person when the question needs one.",
@@ -104,6 +113,8 @@ export const services: Service[] = [
     short: "Smart website chat, forms, booking, and notifications connected to the business.",
     icon: "web",
     headline: ["A website that", "does the work."],
+    problem: "Visitors browse your website, then leave without contacting you.",
+    benefits: ["Chat, forms and booking that convert", "Instant notifications to you", "Mobile-first experience"],
     what: [
       "Many websites only show information. Visitors still have to call or message and wait.",
       "A Website Automation System lets visitors chat, send a form or request a booking, and sends the details straight to you.",
@@ -120,6 +131,8 @@ export const services: Service[] = [
     short: "Welcome, follow-up and reminder email sequences that run on their own.",
     icon: "email",
     headline: ["Follow-ups that", "send themselves."],
+    problem: "Follow-ups are forgotten, so warm contacts go cold.",
+    benefits: ["Welcome and follow-up on autopilot", "Reminders sent on time", "No manual chasing"],
     what: [
       "Following up is easy to forget when you are busy.",
       "Email Automation sends welcome, follow-up and reminder emails at the right moment, so every contact hears from you without manual work.",
@@ -133,11 +146,11 @@ export const services: Service[] = [
 ];
 
 export const team = [
-  ["Md Shahriar Hossain Emon", "Co-founder & CEO", "SE"],
-  ["Md Azizul Haq", "Co-founder & CTO", "AH"],
-  ["Piyas Roy", "Co-founder & CMO", "PR"],
-  ["Md Mridul Ahamed", "Co-founder & COO", "MA"],
-  ["Md Jahidul Islam", "Co-founder & CFO", "JI"],
+  ["Md Shahriar Hossain Emon", "Co-founder & CEO", "SE", "Strategy, client relationships and final quality checks."],
+  ["Md Azizul Haq", "Co-founder & CTO", "AH", "Automation architecture, integrations and technical delivery."],
+  ["Piyas Roy", "Co-founder & CMO", "PR", "Marketing, content and growth channels."],
+  ["Md Mridul Ahamed", "Co-founder & COO", "MA", "Operations, delivery coordination and support."],
+  ["Md Jahidul Islam", "Co-founder & CFO", "JI", "Finance, pricing and business planning."],
 ] as const;
 // আসল photo দিতে: public/team/<initials>.jpg রাখো এবং নিচে initials যোগ করো, যেমন ["SE","AH"]
 export const teamPhotos: string[] = ["SE", "AH", "PR", "MA", "JI"];

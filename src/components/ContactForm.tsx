@@ -7,11 +7,13 @@ export default function ContactForm() {
   const [mail, setMail] = useState("");
   const [body, setBody] = useState("");
   const [copied, setCopied] = useState(false);
+  const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
 
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (d.website) return; // honeypot: silently ignore bots
     const err: Record<string, string> = {};
     if (!d.name.trim()) err.name = "Please write your name.";
     if (!d.business.trim()) err.business = "Please write your business name.";
@@ -20,11 +22,14 @@ export default function ContactForm() {
     if (d.message.trim().length < 10) err.message = "Please write at least 10 characters.";
     setErrors(err);
     const first = Object.keys(err)[0];
-    if (first) { setMail(""); (form.elements.namedItem(first) as HTMLElement).focus(); return; }
+    if (first) { setMail(""); setState("error"); (form.elements.namedItem(first) as HTMLElement).focus(); return; }
     const text = `Name: ${d.name}\nBusiness: ${d.business}\nPhone/WhatsApp: ${d.phone}\nService: ${d.service}\n\n${d.message}`;
     const href = `mailto:${site.email}?subject=${encodeURIComponent(`${d.service} — ${d.business}`)}&body=${encodeURIComponent(text)}`;
-    setBody(text); setMail(href); setCopied(false);
-    window.location.href = href;
+    setState("loading");
+    setTimeout(() => {
+      setBody(text); setMail(href); setCopied(false); setState("done");
+      window.location.href = href;
+    }, 600);
   }
 
   const field = (name: string, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
@@ -50,8 +55,10 @@ export default function ContactForm() {
         <textarea name="message" rows={4} className="field py-3" aria-invalid={!!errors.message} />
         {errors.message && <span className="text-sm text-orange">{errors.message}</span>}
       </label>
-      <button type="submit" className="btn btn-cta w-full">Message Us →</button>
-      <div role="status">
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+      <button type="submit" disabled={state === "loading"} className="btn btn-cta w-full disabled:opacity-60">{state === "loading" ? "Preparing your message…" : "Message Us →"}</button>
+      <div role="status" aria-live="polite">
+        {state === "error" && <p className="rounded-2xl border border-orange/40 bg-orange/10 p-4 text-sm">Please fix the highlighted fields and try again.</p>}
         {mail && (
           <div className="rounded-2xl border border-cyan/40 bg-cyan/10 p-4">
             <b>Your email draft is ready.</b>

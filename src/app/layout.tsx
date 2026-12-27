@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/Ui";
 import { site, socials } from "@/lib/site";
 
 export const metadata: Metadata = { metadataBase: new URL(site.url), title: "AutoJukti" };
-export const viewport: Viewport = { themeColor: "#07031c" };
+export const viewport: Viewport = { themeColor: "#0B1220" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

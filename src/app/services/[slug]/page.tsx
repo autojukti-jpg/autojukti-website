@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ChatDemo } from "@/components/Motion";
+import { ServiceDemo } from "@/components/Visuals";
 import { Arrow, CtaOrb, DmButton, FaqList, Icon, JsonLd, PageHero } from "@/components/Ui";
 import { meta } from "@/lib/meta";
 import { services, site } from "@/lib/site";
@@ -27,7 +28,7 @@ export default async function ServicePage({ params }: P) {
         <div className="wrap grid gap-12 md:grid-cols-2">
           <div className="rv">
             <h2 className="h2">What it <em>does</em></h2>
-            {s.what.map((p) => <p key={p} className="mt-4 text-lg text-[#3d3560]">{p}</p>)}
+            {s.what.map((p) => <p key={p} className="mt-4 text-lg text-[#475569]">{p}</p>)}
           </div>
           <div className="rv">
             <h2 className="h2">Who it is <em>for</em></h2>
@@ -45,11 +46,11 @@ export default async function ServicePage({ params }: P) {
             <p className="mt-6 text-white/60"><b className="text-white">We will need:</b> {s.needs}</p>
           </div>
           <div className="flex justify-center">
-            {s.icon === "messenger" || s.icon === "facebook" || s.icon === "lead" ? <ChatDemo /> : <div className="card-art h-72 w-full [&>svg]:h-32 [&>svg]:w-32"><Icon name={s.icon} /></div>}
+            {s.icon === "messenger" ? <ChatDemo /> : <ServiceDemo icon={s.icon} />}
           </div>
         </div>
       </section>
-      <section className="bg-[radial-gradient(ellipse_at_50%_0%,#24106f,#07031c_70%)] py-20">
+      <section className="bg-[radial-gradient(ellipse_at_50%_0%,#14243A,#0B1220_70%)] py-20">
         <div className="wrap">
           <h2 className="h2">How it <em>works</em></h2>
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

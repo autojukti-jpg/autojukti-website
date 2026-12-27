@@ -3,7 +3,7 @@ import Fx from "@/components/Fx";
 import { ChatDemo, Counter } from "@/components/Motion";
 import { Arrow, CtaOrb, DmButton, FaqList, Pill, ServiceCards } from "@/components/Ui";
 import { PostCard } from "@/components/PostCard";
-import { Hex, ShotFrame, Star } from "@/components/Visuals";
+import { Hex, Shot, Star, WorkflowFlow } from "@/components/Visuals";
 import { getPosts } from "@/lib/blog";
 import { meta } from "@/lib/meta";
 import { homeFaq, services, site, steps } from "@/lib/site";
@@ -25,24 +25,25 @@ export default function Home() {
   return (
     <>
       {/* 1 · hero: cube cluster that bursts apart on scroll */}
-      <section data-scene="top" className="relative overflow-hidden bg-[radial-gradient(ellipse_at_65%_35%,#2b0f7a,#07031c_65%)] pt-[320px] pb-16 lg:min-h-screen lg:pt-36">
+      <section data-scene="top" className="relative overflow-hidden bg-[radial-gradient(ellipse_at_65%_35%,#14243A,#0B1220_65%)] pt-[320px] pb-16 lg:min-h-screen lg:pt-36">
         <Fx scene="cubes" />
         <div className="wrap relative grid items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
           <div>
-            <Pill>AI automation agency from Bangladesh</Pill>
-            <h1 className="h1 mt-6 [text-shadow:0_4px_40px_#07031c]">
+            <Pill>AI automation agency for growing businesses</Pill>
+            <h1 className="h1 mt-6 [text-shadow:0_4px_40px_#0B1220]">
               {headline.map((w, i) => (
                 <span key={w}><span className="word" style={{ animationDelay: `${i * 90}ms` }}>{w === "sleep." ? <em>sleep.</em> : w}</span> </span>
               ))}
             </h1>
             <p lang="bn" className="bn mt-5 text-xl font-semibold text-cyan sm:text-2xl">আপনার ব্যবসা ঘুমিয়ে থাকলেও গ্রাহক উত্তর পাবে!</p>
-            <p className="mt-4 max-w-xl text-lg text-white/75 [text-shadow:0_2px_16px_#07031c]">We build automation systems that answer customers, capture leads, and follow up automatically.</p>
+            <p className="mt-4 max-w-xl text-lg text-white/75 [text-shadow:0_2px_16px_#0B1220]">We build automation systems that answer customers, capture leads, and follow up automatically.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <DmButton />
-              <Link href="/services" className="btn btn-ghost">See Services <Arrow /></Link>
+              <Link href="/pricing" className="btn btn-cta">Book a Free Consultation <Arrow /></Link>
+              <Link href="/work" className="btn btn-ghost">Explore Our Work <Arrow /></Link>
             </div>
+            <p className="mt-4 text-sm text-white/55">Free consultation · No obligation · Custom quote for your business</p>
           </div>
-          <div className="flex justify-center lg:mt-40 lg:justify-end"><ChatDemo compact /></div>
+          <div className="rv lg:mt-24"><WorkflowFlow /></div>
         </div>
       </section>
 
@@ -60,7 +61,7 @@ export default function Home() {
       </section>
 
       {/* 2 · problem: three glass panels */}
-      <section className="bg-[radial-gradient(ellipse_at_50%_60%,#1d0d63,#07031c_70%)] py-24">
+      <section className="bg-[radial-gradient(ellipse_at_50%_60%,#0F1D33,#0B1220_70%)] py-24">
         <div className="wrap text-center">
           <Pill>The problem</Pill>
           <h2 className="h2 mt-4">Where customers <em>slip away</em></h2>
@@ -68,7 +69,7 @@ export default function Home() {
             {problems.map(([t, d, icon], i) => (
               <div key={t} className={`rv ${i === 1 ? "md:translate-y-6" : ""}`} style={{ transitionDelay: `${i * 120}ms` }}>
                 <div className={`glass h-full px-6 py-10 ${i === 0 ? "tilt-l" : i === 2 ? "tilt-r" : ""}`}>
-                  <svg viewBox="0 0 64 64" className="ico mx-auto h-20 w-20 text-[#bfe2ff]" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">{icon}</svg>
+                  <svg viewBox="0 0 64 64" className="ico mx-auto h-20 w-20 text-[#BFDBFE]" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">{icon}</svg>
                   <h3 className="mt-6 text-2xl font-medium">{t}</h3>
                   <p className="mt-3 text-white/65">{d}</p>
                 </div>
@@ -79,7 +80,7 @@ export default function Home() {
       </section>
 
       {/* 3 · overview: floating hex cubes, words light up */}
-      <section data-p className="relative grid min-h-[90vh] place-items-center overflow-hidden bg-[linear-gradient(180deg,#07031c,#180868_35%,#180868_65%,#07031c)] py-28">
+      <section data-p className="relative grid min-h-[90vh] place-items-center overflow-hidden bg-[linear-gradient(180deg,#0B1220,#10203A_35%,#10203A_65%,#0B1220)] py-28">
         <Hex size={340} className="-left-28 top-10 opacity-60" />
         <Hex size={150} className="right-[4%] bottom-16 opacity-80" delay={-3} />
         <Hex size={70} className="right-[24%] top-14" delay={-6} />
@@ -97,11 +98,11 @@ export default function Home() {
       </section>
 
       {/* 4 · star */}
-      <section data-p className="relative flex min-h-[90vh] items-end overflow-hidden bg-[radial-gradient(ellipse_at_50%_40%,#321080,#07031c_68%)] pb-20 pt-24">
+      <section data-p className="relative flex min-h-[90vh] items-end overflow-hidden bg-[radial-gradient(ellipse_at_50%_40%,#14243A,#0B1220_68%)] pb-20 pt-24">
         <div className="absolute inset-0 grid place-items-center"><Star /></div>
         <div className="wrap rv relative">
-          <h2 className="h2 max-w-xl [text-shadow:0_2px_24px_#07031c,0_0_8px_#07031c]">Smart Automation<br />for <em>Smart Business</em></h2>
-          <p className="mt-4 max-w-md text-white/80 [text-shadow:0_1px_12px_#07031c,0_0_6px_#07031c]">Built for Bangladeshi businesses that sell and support through Facebook, Messenger, websites and email.</p>
+          <h2 className="h2 max-w-xl [text-shadow:0_2px_24px_#0B1220,0_0_8px_#0B1220]">Smart Automation<br />for <em>Smart Business</em></h2>
+          <p className="mt-4 max-w-md text-white/80 [text-shadow:0_1px_12px_#0B1220,0_0_6px_#0B1220]">Built for businesses that sell and support through Facebook, Messenger, websites and email — in Bangladesh and worldwide.</p>
         </div>
       </section>
 
@@ -140,9 +141,9 @@ export default function Home() {
       {/* 7 · how it works over the isometric cube field */}
       <section data-scene className="relative overflow-hidden py-24">
         <Fx scene="grid" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#07031c,transparent_22%,transparent_60%,#07031c)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#0B1220,transparent_22%,transparent_60%,#0B1220)]" />
         <div className="wrap relative">
-          <div className="text-center"><h2 className="h2 [text-shadow:0_2px_24px_#07031c]">How it <em>works</em></h2></div>
+          <div className="text-center"><h2 className="h2 [text-shadow:0_2px_24px_#0B1220]">How it <em>works</em></h2></div>
           <ol className="mt-56 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map(([t, d], i) => (
               <li key={t} className="glass rv !bg-ink/75 p-6" style={{ transitionDelay: `${i * 110}ms` }}>
@@ -156,9 +157,9 @@ export default function Home() {
       </section>
 
       {/* 8 · why us over the mosaic */}
-      <section data-scene className="relative flex min-h-[90vh] items-end overflow-hidden bg-[#14066a] pt-64 pb-16">
+      <section data-scene className="relative flex min-h-[90vh] items-end overflow-hidden bg-[#0E1B30] pt-64 pb-16">
         <Fx scene="mosaic" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#07031c,transparent_25%,#14066ad9_70%,#07031c)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#0B1220,transparent_25%,#0E1B30d9_70%,#0B1220)]" />
         <div className="wrap relative grid gap-10 md:grid-cols-2 md:items-end">
           <h2 className="h2 rv">Why <em>AutoJukti</em></h2>
           <ul className="space-y-4">
@@ -179,11 +180,11 @@ export default function Home() {
               <h3 className="text-3xl font-semibold">Student Tools</h3>
               <p className="mt-3 text-white/70">A free platform for Bangladeshi students: CGPA/GPA calculator, CV maker, scholarships, jobs, exam preparation, leaderboard and book shop. Built and run by AutoJukti.</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href={site.studentTools} target="_blank" rel="noopener" className="btn btn-light">student.autojukti.com <Arrow /></a>
+                <a href={site.studentTools} target="_blank" rel="noopener" className="btn btn-light">Visit live project <Arrow /></a>
                 <Link href="/work" className="btn btn-ghost">See the project</Link>
               </div>
             </div>
-            <ShotFrame label="Student Tools home" />
+            <Shot src="/work/student-tools-home.jpg" alt="Student Tools home page with CGPA calculator, jobs and scholarships" />
           </div>
           <p className="rv mt-5 text-white/60">More projects coming. We will add them only when they are real and finished.</p>
         </div>
@@ -203,9 +204,9 @@ export default function Home() {
       </section>
 
       {/* 11 · tagline wall */}
-      <section data-scene className="relative grid min-h-[70vh] place-items-center overflow-hidden bg-[#2a0f8c] px-5 py-24 text-center">
+      <section data-scene className="relative grid min-h-[70vh] place-items-center overflow-hidden bg-[#12263F] px-5 py-24 text-center">
         <Fx scene="mosaic" className="opacity-90" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,#14065ae6_30%,transparent_75%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,#0E1B30e6_30%,transparent_75%)]" />
         <div className="rv relative">
           <p className="big max-w-3xl font-medium"><em>Smart Automation</em> for Smart Business</p>
           <p lang="bn" className="bn mt-3 text-lg text-cyan">আপনি ঘুমান, সিস্টেম কাজ করুক।</p>

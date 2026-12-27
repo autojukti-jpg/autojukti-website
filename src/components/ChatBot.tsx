@@ -24,8 +24,8 @@ function BotFace({ size }: { size: number }) {
       <style>{`
         .bot-orb {
           position: relative; display: inline-block; border-radius: 9999px; flex: none;
-          background: radial-gradient(circle at 35% 28%, #a78bfa 0%, #7c3aed 38%, #6418C8 62%, #3b0f8f 100%);
-          box-shadow: 0 0 26px -4px #6418C8, inset -6px -10px 18px rgba(0,0,0,.35), inset 6px 8px 14px rgba(255,255,255,.25);
+          background: radial-gradient(circle at 35% 28%, #a78bfa 0%, #7c3aed 38%, #2563EB 62%, #3b0f8f 100%);
+          box-shadow: 0 0 26px -4px #2563EB, inset -6px -10px 18px rgba(0,0,0,.35), inset 6px 8px 14px rgba(255,255,255,.25);
           animation: bot-float 3.2s ease-in-out infinite;
         }
         .bot-eyes {
@@ -112,8 +112,8 @@ export default function ChatBot() {
       )}
 
       {open && (
-        <div className="fixed bottom-5 right-5 z-[70] flex h-[min(560px,calc(100dvh-40px))] w-[min(380px,calc(100vw-24px))] flex-col overflow-hidden rounded-3xl bg-[#0b0430] text-white shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-white/15">
-          <div className="flex items-center gap-3 bg-gradient-to-r from-[#321080] to-[#6418C8] px-4 py-3">
+        <div className="fixed bottom-5 right-5 z-[70] flex h-[min(560px,calc(100dvh-40px))] w-[min(380px,calc(100vw-24px))] flex-col overflow-hidden rounded-3xl bg-[#0B1220] text-white shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-white/15">
+          <div className="flex items-center gap-3 bg-gradient-to-r from-[#14243A] to-[#2563EB] px-4 py-3">
             <BotFace size={44} />
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold leading-tight">AutoJukti Assistant</p>
@@ -134,7 +134,7 @@ export default function ChatBot() {
                 <div
                   className={
                     m.role === "user"
-                      ? "max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-[#6418C8] px-3.5 py-2.5 text-sm leading-relaxed"
+                      ? "max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-[#2563EB] px-3.5 py-2.5 text-sm leading-relaxed"
                       : "max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-bl-md bg-white/10 px-3.5 py-2.5 text-sm leading-relaxed"
                   }
                 >
@@ -159,12 +159,12 @@ export default function ChatBot() {
                 if (e.key === "Enter") send();
               }}
               placeholder="Type your message…"
-              className="min-w-0 flex-1 rounded-full bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-[#32D9E8]"
+              className="min-w-0 flex-1 rounded-full bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-[#22D3EE]"
             />
             <button
               onClick={send}
               disabled={busy}
-              className="shrink-0 rounded-full bg-[#FF9B42] px-4 py-2.5 text-sm font-semibold text-[#1d0b00] transition hover:brightness-110 disabled:opacity-50"
+              className="shrink-0 rounded-full bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
             >
               Send
             </button>

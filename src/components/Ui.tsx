@@ -65,8 +65,12 @@ export function ServiceCards({ list, as: H = "h3" }: { list: Service[]; as?: "h2
         <Link key={s.slug} href={`/services/${s.slug}`} className="card rv group flex w-full flex-col sm:w-[calc(50%-.65rem)] lg:w-[calc(33.333%-.85rem)]" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
           <div className="card-art"><Icon name={s.icon} /></div>
           <H className="mt-5 text-2xl font-semibold">{s.name}</H>
-          <p className="mt-2 flex-1 text-white/65">{s.short}</p>
-          <span className="mt-5 text-cyan">Explore service <Arrow /></span>
+          <p className="mt-2 text-sm text-white/55"><b className="text-white/80">Problem:</b> {s.problem}</p>
+          <p className="mt-2 text-white/65"><b className="text-white/80">Solution:</b> {s.short}</p>
+          <ul className="mt-3 flex-1 space-y-1.5 text-sm text-white/70">
+            {s.benefits.map((b) => <li key={b} className="flex gap-2"><span className="text-cyan" aria-hidden="true">✓</span>{b}</li>)}
+          </ul>
+          <span className="mt-5 font-semibold text-cyan">Learn More <Arrow /></span>
         </Link>
       ))}
     </div>
@@ -99,7 +103,7 @@ export function CtaOrb() {
         <p lang="bn" className="bn mt-3 text-lg text-cyan">আজই মেসেজ দিন — আমরা বাংলায় কথা বলি।</p>
         <p className="mt-2 text-sm text-white/70">{site.tagline}</p>
         <div className="mt-6 flex flex-col items-center gap-3">
-          <DmButton />
+          <DmButton label="Book a Free Consultation" />
           <a className="inline-flex min-h-11 items-center break-all text-white/80 underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </div>

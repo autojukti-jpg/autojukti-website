@@ -9,7 +9,7 @@ export default function Contact() {
   return (
     <>
       <PageHero crumbs={[["Contact", "/contact"]]} eyebrow="Contact us" a="How can" b="we help?" bn="আজই মেসেজ দিন — আমরা বাংলায় কথা বলি।" />
-      <section className="bg-[radial-gradient(ellipse_at_20%_30%,#24106f,#07031c_65%)] py-12">
+      <section className="bg-[radial-gradient(ellipse_at_20%_30%,#14243A,#0B1220_65%)] py-12">
         <div className="wrap grid gap-10 md:grid-cols-[1.2fr_1fr]">
           <ContactForm />
           <div>

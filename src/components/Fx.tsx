@@ -19,8 +19,8 @@ function glow(c: Ctx, x: number, y: number, r: number, a: number) {
     const g = glowSprite.getContext("2d")!;
     const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
     gr.addColorStop(0, "rgba(160,225,255,.9)");
-    gr.addColorStop(0.35, "rgba(35,139,255,.35)");
-    gr.addColorStop(1, "rgba(35,139,255,0)");
+    gr.addColorStop(0.35, "rgba(59,130,246,.35)");
+    gr.addColorStop(1, "rgba(59,130,246,0)");
     g.fillStyle = gr;
     g.fillRect(0, 0, 128, 128);
   }
@@ -145,7 +145,7 @@ function sphere(): Draw {
   return (c, w, h, t) => {
     const R = Math.min(w * 0.46, h * 0.44), cx = w / 2, cy = h / 2;
     glow(c, cx, cy, R * 1.45, 0.35);
-    c.fillStyle = "#08031f"; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();
+    c.fillStyle = "#070D18"; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();
     for (const p of pts) {
       const [x, y, z] = rot(p, t * 0.15, -0.35);
       const depth = (1 - z) / 2;
@@ -153,7 +153,7 @@ function sphere(): Draw {
       c.fillRect(cx + x * R, cy + y * R, 1.6, 1.6);
     }
     const g = c.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-    g.addColorStop(0, "#e8faff"); g.addColorStop(0.3, "#238BFF"); g.addColorStop(0.65, "rgba(50,16,128,0)"); g.addColorStop(1, "#6418C8");
+    g.addColorStop(0, "#e8faff"); g.addColorStop(0.3, "#3B82F6"); g.addColorStop(0.65, "rgba(20,36,58,0)"); g.addColorStop(1, "#2563EB");
     c.strokeStyle = g;
     for (const [lw, a] of [[14, 0.18], [6, 0.4], [2, 1]]) {
       c.lineWidth = lw; c.globalAlpha = a; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke();

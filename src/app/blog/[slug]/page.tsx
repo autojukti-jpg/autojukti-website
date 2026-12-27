@@ -44,7 +44,7 @@ export default async function PostPage({ params }: P) {
           )}
           <div className="prose-post" dangerouslySetInnerHTML={{ __html: p.html }} />
           <div className="my-8"><Share url={url} title={p.title} /></div>
-          <aside className="rounded-3xl bg-gradient-to-br from-deep to-[#0b0430] p-7 text-center text-white">
+          <aside className="rounded-3xl bg-gradient-to-br from-deep to-[#0B1220] p-7 text-center text-white">
             <p className="text-2xl font-semibold">Want this working for your business?</p>
             <p lang="bn" className="bn mt-2 text-cyan">মেসেজ দিন, আমরা বাংলায় বুঝিয়ে বলবো।</p>
             <div className="mt-5"><DmButton /></div>

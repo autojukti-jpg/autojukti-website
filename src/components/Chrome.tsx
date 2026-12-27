@@ -8,9 +8,9 @@ const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function Brand({ big = false }: { big?: boolean }) {
   return (
-    <span className="flex items-center gap-2">
-      <img src={`${BP}/brand/icon-white.png`} alt="" width={476} height={460} className={big ? "h-12 w-auto" : "h-9 w-auto"} />
-      <img src={`${BP}/brand/word-white.png`} alt="AutoJukti" width={622} height={230} className={big ? "h-10 w-auto" : "h-7 w-auto"} />
+    <span className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+      <img src={`${BP}/brand/icon-white.png`} alt="" width={476} height={460} className={big ? "h-12 w-auto" : "h-8 w-auto sm:h-9"} />
+      <img src={`${BP}/brand/word-white.png`} alt="AutoJukti" width={622} height={230} className={big ? "h-10 w-auto" : "h-6 w-auto sm:h-7"} />
     </span>
   );
 }
@@ -41,7 +41,7 @@ export function Navbar() {
           ))}
         </nav>
         <div className="flex items-center gap-1.5">
-          <Link href="/pricing" className="btn btn-cta btn-sm">Book a Free Consultation</Link>
+          <Link href="/pricing" className="btn btn-cta btn-sm shrink-0 px-3 text-[13px] sm:px-5 sm:text-sm" aria-label="Book a Free Consultation"><span className="sm:hidden">Book Free Call</span><span className="hidden sm:inline">Book a Free Consultation</span></Link>
           <button type="button" className="grid h-11 w-11 place-items-center rounded-xl border border-white/15 lg:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label="Menu" onClick={() => setOpen(!open)}>
             <span className={`burger ${open ? "open" : ""}`} />
           </button>

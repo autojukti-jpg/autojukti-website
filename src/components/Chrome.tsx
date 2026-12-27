@@ -4,11 +4,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { dmHref, nav, services, site, socials } from "@/lib/site";
 
+const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export function Brand({ big = false }: { big?: boolean }) {
   return (
     <span className="flex items-center gap-2">
-      <img src="/brand/icon-white.png" alt="" width={476} height={460} className={big ? "h-12 w-auto" : "h-9 w-auto"} />
-      <img src="/brand/word-white.png" alt="AutoJukti" width={622} height={230} className={big ? "h-10 w-auto" : "h-7 w-auto"} />
+      <img src={`${BP}/brand/icon-white.png`} alt="" width={476} height={460} className={big ? "h-12 w-auto" : "h-9 w-auto"} />
+      <img src={`${BP}/brand/word-white.png`} alt="AutoJukti" width={622} height={230} className={big ? "h-10 w-auto" : "h-7 w-auto"} />
     </span>
   );
 }
@@ -81,7 +83,7 @@ export function Footer() {
       <div className="horizon" aria-hidden="true" />
       <div className="wrap relative grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.3fr_1fr]">
         <div>
-          <img src="/brand/logo-white.png" alt="AutoJukti logo" width={622} height={746} loading="lazy" className="h-36 w-auto" />
+          <img src={`${BP}/brand/logo-white.png`} alt="AutoJukti logo" width={622} height={746} loading="lazy" className="h-36 w-auto" />
           <p className="mt-4 max-w-xs text-white/70">{site.tagline}</p>
         </div>
         <FootCol title="Pages" links={[["Home", "/"], ...nav, ["Pricing", "/pricing"], ["FAQ", "/faq"]]} />

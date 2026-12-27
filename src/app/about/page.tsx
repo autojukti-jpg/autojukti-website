@@ -3,6 +3,8 @@ import { Star } from "@/components/Visuals";
 import { meta } from "@/lib/meta";
 import { site, team, teamPhotos } from "@/lib/site";
 
+const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata = meta("About Us and Team — AutoJukti", "Meet the five co-founders of AutoJukti, an AI automation agency from Bangladesh, and read what we value.", "/about");
 
 export default function About() {
@@ -41,7 +43,7 @@ export default function About() {
             {team.map(([name, role, ini], i) => (
               <li key={name} className="post rv w-full p-7 text-center sm:w-72" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
                 {teamPhotos.includes(ini)
-                  ? <img src={`/team/${ini}.jpg`} alt={name} loading="lazy" className="mx-auto h-28 w-28 rounded-full object-cover" />
+                  ? <img src={`${BP}/team/${ini}.jpg`} alt={name} loading="lazy" className="mx-auto h-28 w-28 rounded-full object-cover" />
                   : <div className="mx-auto grid h-28 w-28 place-items-center rounded-full bg-gradient-to-br from-violet to-blue font-serif text-4xl italic text-white" role="img" aria-label={`Initials of ${name}`}>{ini}</div>}
                 <h3 className="mt-4 text-lg font-semibold">{name}</h3>
                 <p className="text-sm text-violet">{role}</p>

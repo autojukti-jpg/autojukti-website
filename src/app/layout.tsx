@@ -11,7 +11,7 @@ import ChatBot from "@/components/ChatBot";
 import { JsonLd } from "@/components/Ui";
 import { site, socials } from "@/lib/site";
 
-export const metadata: Metadata = { metadataBase: new URL(site.url), title: "AutoJukti" };
+export const metadata: Metadata = { metadataBase: new URL(site.url), title: "AutoJukti", other: { "google-adsense-account": "ca-pub-1321115196335980" } };
 export const viewport: Viewport = { themeColor: "#0B1220" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
